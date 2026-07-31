@@ -19,7 +19,7 @@ If the match is unparsed, request a parse and wait ~5 minutes:
 In the JSON, find the two players in `players[]` whose `account_id` matches:
 - Skogix: `116550742`
 - ZCOPE:  `37551669`
-- Nagasaki: `1619263035` (if present — currently named "yeank" in the test data)
+- Nagasaki: `1191295354` (if present — currently named `"Nagasaki" Brave Boy`)
 - kevin: TBD — fill in once we have his ID
 
 Pin them as `skogix` and `zcope`. Identify the enemy carry as the player on the

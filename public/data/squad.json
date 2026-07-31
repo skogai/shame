@@ -4,54 +4,54 @@
       "id": "skogix",
       "name": "Skogix",
       "tag": "@skogix",
-      "rank": "Guardian 4",
+      "rank": "Crusader 5",
       "rankTier": 4,
-      "games": 3550,
-      "winRate": 47.3,
+      "games": 3871,
+      "winRate": 47.2,
       "accentVar": "--blood",
       "accentHex": "#ff2d4a",
       "avatar": "🐸",
       "avatarBg": "#2a4a2e",
       "kda": {
-        "k": 9.6,
-        "d": 10.3,
-        "a": 16.2
+        "k": 7.2,
+        "d": 12.5,
+        "a": 13.2
       },
       "perf": {
-        "gpm": 499,
-        "xpm": 687,
+        "gpm": 455,
+        "xpm": 583,
         "apm": 277
       },
-      "last20": "LWLWWWWWLLLLLWLLWLWL",
-      "last20Score": "9W 11L",
+      "last20": "WLLLWLWLLLLLLLLLLWLL",
+      "last20Score": "4W 16L",
       "streak": {
-        "type": "L",
-        "count": 3,
-        "label": "3L STREAK"
+        "type": "W",
+        "count": 1,
+        "label": "1W STREAK"
       },
       "heroes": [
         {
           "name": "Viper",
-          "wr": 51.3,
-          "games": 339,
+          "wr": 53.3,
+          "games": 398,
           "img": "🐍"
         },
         {
           "name": "Necrophos",
-          "wr": 55.6,
-          "games": 306,
+          "wr": 55.1,
+          "games": 336,
           "img": "💀"
         },
         {
           "name": "Nature's Prophet",
-          "wr": 44.7,
-          "games": 244,
+          "wr": 45.1,
+          "games": 295,
           "img": "🌿"
         },
         {
           "name": "Undying",
-          "wr": 56,
-          "games": 193,
+          "wr": 55,
+          "games": 209,
           "img": "🧟"
         },
         {
@@ -68,60 +68,60 @@
       "id": "zcope",
       "name": "ZCOPE",
       "tag": "@zcope",
-      "rank": "Guardian 4",
+      "rank": "Crusader 4",
       "rankTier": 4,
-      "games": 4829,
-      "winRate": 47.8,
+      "games": 5207,
+      "winRate": 47.6,
       "accentVar": "--cyan",
       "accentHex": "#00e5ff",
       "avatar": "🦈",
       "avatarBg": "#1a3a4a",
       "kda": {
-        "k": 7.6,
-        "d": 9.6,
-        "a": 16.9
+        "k": 6.7,
+        "d": 13.3,
+        "a": 14.5
       },
       "perf": {
-        "gpm": 409,
-        "xpm": 612,
+        "gpm": 379,
+        "xpm": 571,
         "apm": 204
       },
-      "last20": "LWLWWWWWLLLLLWLLWLWL",
-      "last20Score": "9W 11L",
+      "last20": "WLLLWLWLLLLLLLWLWWLL",
+      "last20Score": "6W 14L",
       "streak": null,
       "heroes": [
         {
           "name": "Mirana",
-          "wr": 54.6,
-          "games": 678,
+          "wr": 53.9,
+          "games": 729,
           "img": "🏹"
         },
         {
           "name": "Lion",
-          "wr": 48.5,
-          "games": 540,
+          "wr": 48.2,
+          "games": 566,
           "img": "🦁"
         },
         {
           "name": "Rubick",
-          "wr": 46.6,
-          "games": 326,
+          "wr": 46,
+          "games": 337,
           "img": "🪄"
         },
         {
-          "name": "Hoodwink",
-          "wr": 49.2,
-          "games": 188,
-          "img": "🐿"
+          "name": "Snapfire",
+          "wr": 56.3,
+          "games": 238,
+          "img": "🐉"
         },
         {
-          "name": "Snapfire",
-          "wr": 54.8,
-          "games": 184,
-          "img": "🐉"
+          "name": "Hoodwink",
+          "wr": 48.1,
+          "games": 208,
+          "img": "🐿"
         }
       ],
-      "role": "4829 games. Still hardstuck. Ratiod by physics.",
+      "role": "5207 games. Still hardstuck. Ratiod by physics.",
       "age": 43
     },
     {
@@ -138,16 +138,16 @@
       "avatar": "👤",
       "avatarBg": "#3a3022",
       "kda": {
-        "k": 6.9,
-        "d": 8.2,
-        "a": 17.3
+        "k": 8.1,
+        "d": 7.4,
+        "a": 17.7
       },
       "perf": {
-        "gpm": 436,
-        "xpm": 634,
+        "gpm": 456,
+        "xpm": 669,
         "apm": 389
       },
-      "last20": "WWWLWLWWLLLLLLLWLLLW",
+      "last20": "WWWLWLWWLLWLLLLLLLWL",
       "last20Score": "8W 12L",
       "streak": {
         "type": "W",
@@ -193,64 +193,64 @@
       "id": "jagger",
       "name": "Jagger",
       "tag": "@jagger",
-      "rank": "Archon 2",
+      "rank": "Legend 2",
       "rankTier": 6,
-      "games": 7710,
-      "winRate": 49.4,
+      "games": 7794,
+      "winRate": 49.6,
       "accentVar": "--hazard",
       "accentHex": "#f2ff00",
       "avatar": "👴",
       "avatarBg": "#2a2800",
       "kda": {
-        "k": 9.8,
-        "d": 9.9,
-        "a": 16.4
+        "k": 7.3,
+        "d": 9.1,
+        "a": 16.9
       },
       "perf": {
-        "gpm": 390,
-        "xpm": 513,
+        "gpm": 502,
+        "xpm": 736,
         "apm": 206
       },
-      "last20": "WWWWLWLWLLLLLLLLLLLW",
-      "last20Score": "6W 14L",
+      "last20": "WWLLWLWLLWLWLWLLWWWW",
+      "last20Score": "11W 9L",
       "streak": {
         "type": "W",
-        "count": 4,
-        "label": "4W STREAK"
+        "count": 2,
+        "label": "2W STREAK"
       },
       "heroes": [
         {
           "name": "Sand King",
           "wr": 55.4,
-          "games": 666,
+          "games": 669,
           "img": "🦂"
         },
         {
           "name": "Nyx Assassin",
-          "wr": 48.6,
-          "games": 331,
+          "wr": 48.5,
+          "games": 334,
           "img": "🐛"
         },
         {
-          "name": "Outworld Devourer",
+          "name": "Outworld Destroyer",
           "wr": 50.3,
-          "games": 302,
+          "games": 306,
           "img": "👁️"
         },
         {
           "name": "Slardar",
-          "wr": 53.0,
-          "games": 285,
+          "wr": 53.8,
+          "games": 290,
           "img": "🦐"
         },
         {
           "name": "Spirit Breaker",
-          "wr": 50.6,
-          "games": 251,
+          "wr": 51,
+          "games": 253,
           "img": "🐂"
         }
       ],
-      "role": "Oldest man in the stack. 666 Sand King games. The numbers are not a coincidence.",
+      "role": "Oldest man in the stack. 669 Sand King games. The omen has been patched, the sand remains.",
       "age": 45
     },
     {
@@ -379,13 +379,13 @@
     }
   ],
   "stats": {
-    "winRate": 48,
-    "totalGames": 11247,
-    "avgKDA": 3,
+    "winRate": 48.6,
+    "totalGames": 19740,
+    "avgKDA": 2.4,
     "heroesPlayed": 85,
-    "lossRate": 52,
-    "totalLosses": 5845,
-    "totalWins": 5402,
-    "avgDeathsPerGame": 8.9
+    "lossRate": 51.4,
+    "totalLosses": 10157,
+    "totalWins": 9583,
+    "avgDeathsPerGame": 9.8
   }
 }

@@ -4,53 +4,53 @@ const { useState: aUse, useEffect: aEff, useRef: aRef, useMemo: aMem } = React;
 // Diss lines for THIS match
 const MATCH_DISSES = {
   cold: [
-    "MATCH 8785053226 :: 29:29 RUNTIME :: VERDICT — DEFEAT",
-    "33 KILLS FOR :: 52 AGAINST :: A DIFFERENTIAL OF -19",
+    "MATCH 8922836760 :: 55:10 RUNTIME :: VERDICT — VICTORY, SOMEHOW",
+    "71 KILLS FOR :: 60 AGAINST :: 131 BODIES ON THE FLOOR",
     "RADIANT TEAM CONTAINED 2 SUBJECTS OF INTEREST",
   ],
   skogix: {
-    head: "EXHIBIT A :: SKOGIX :: UNDYING :: 7/11/12",
+    head: "EXHIBIT A :: SKOGIX :: NECROPHOS :: 19/16/30",
     bullets: [
-      "11 deaths in 29 minutes. That's a death every 2 minutes 41 seconds. Buy a calendar.",
-      "Furion killed you FOUR TIMES. The tree-jumper. Globally. You couldn't predict him with the in-game minimap pinging.",
-      "346 max hit. The enemy carry hit for 606. The carry. With items. Not a stun. Just damage.",
-      "Tower damage: 203. A creep wave does more by accident.",
-      "Stuns inflicted: 0.0. ZERO. Undying has Decay AND Tombstone AND Soul Rip — the kit is built around team support and you contributed NOTHING TO LOCKDOWN.",
-      "Wards placed: 0. Sentries: 0. The map was dark and you preferred it that way.",
-      "Teamfight participation: 57.6%. You skipped FOUR of TEN fights. The team needed you. You needed a snack.",
+      "19 kills, 30 assists, 647 GPM. A genuinely productive evening spoiled only by dying SIXTEEN TIMES.",
+      "Nature's Prophet killed you seven times. At that point Sprout wasn't a spell, it was your recurring appointment.",
+      "Ancient Apparition added another five deaths. Necrophos discovering that anti-heal is, in fact, anti-him.",
+      "Your Reaper's Scythe landed for 1,180. Somewhere inside the feeding was an actual carry performance.",
+      "6,407 healing and 1,230 tower damage. Useful numbers. We checked twice because we didn't believe you.",
+      "Two buybacks. Sixteen deaths apparently weren't enough without the premium subscription.",
+      "69.0% teamfight participation. You attended the meetings; you simply kept leaving in a body bag.",
     ],
-    headline: "FOUNTAIN-AHOLIC. 11 DEATHS. PATIENT ZERO.",
+    headline: "19 KILLS. 16 DEATHS. NECROPHOS PRACTICED BOTH SIDES OF MEDICINE.",
   },
   zcope: {
-    head: "EXHIBIT B :: ZCOPE :: LION :: 3/12/13",
+    head: "EXHIBIT B :: ZCOPE :: SNAPFIRE :: 14/15/24",
     bullets: [
-      "12 deaths on a position 4. The role with one job: don't die. You died TWELVE times.",
-      "Furion killed you SIX TIMES. SIX. Same enemy. Same hero. Six separate occasions you walked up to the same tree-spawning trap.",
-      "GPM: 299. Below 300. The COURIER has higher gold income.",
-      "299 GPM and you bought a Force Staff. Which you used on yourself. Once. Into a Sprout. Genius.",
-      "Last hits: 78. Denies: 7. As a support that's actually fine. As an excuse, it's not.",
-      "1 buyback. Used at minute 22. Died 38 seconds later. Net result: -1500 gold + dignity.",
-      "Cast 52.3 seconds of stuns. Furion was airborne for 0.0 of them. The stun was on the wrong people.",
+      "14/15/24. The KDA has three columns and every one of them is yelling.",
+      "Ancient Apparition killed you eight times. Eight frozen invoices, all paid in full.",
+      "Nature's Prophet collected three more. Trees remain the squad's most advanced counter-strategy.",
+      "565 GPM and 332 last hits on Snapfire. Support designation formally revoked.",
+      "Six observers and eleven sentries placed. You could see every one of those fifteen deaths approaching.",
+      "55.7 seconds of stuns and 53.5% fight participation. Half the fights, all the paperwork.",
+      "No buybacks. For once, fiscal restraint prevented a seventeenth crime scene.",
     ],
-    headline: "THE LION SLEPT. THE LION FED. THE LION COPED.",
+    headline: "GRANNY HAD A SHOTGUN, 332 CREEPS, AND NO SURVIVAL INSTINCT.",
   },
   villain: {
-    head: "ENEMY CARRY :: NATURE'S PROPHET :: 20/4/16",
+    head: "ENEMY MENACE :: ANCIENT APPARITION :: 20/8/21",
     bullets: [
-      "767 GPM. 906 XPM. 34,639 hero damage. Killed Skogix 4×. Killed ZCOPE 6×. ONE HERO did this to TWO of you.",
-      "Streaks: 3-kill ×4, 4-kill ×4, 5-kill ×3. He didn't get a streak. He WAS a streak.",
-      "Treant Protectors don't run this fast.",
+      "47,211 hero damage from a support-shaped refrigerator. Eight of ZCOPE's deaths came with freezer burn.",
+      "20 kills, 21 assists, and a six-kill streak. Ancient Apparition was the hottest player on Dire. Annoying, but true.",
+      "Still lost after producing 41 kills and assists. Welcome to the autopsy table, colleague.",
     ],
   },
   fights: [
-    "1:12 — first fight. You traded 1-for-2. The only fight you'd 'win'. Enjoy it.",
-    "21:57 — Radiant 4 dead, Dire 2 dead. The wheels weren't loose. The wheels were gone.",
-    "27:22 — wiped 2-0. 28:25 — wiped 3-0. Furion farmed you like a buyout liquidation event.",
+    "17:15 — ten deaths registered, six Radiant and four Dire. Less a teamfight, more a municipal incident.",
+    "37:05 — clean 3-0 for Radiant. The comeback stopped being a rumor.",
+    "53:51 — final 5-for-3 brawl. Dire's base fell; dignity remained unconfirmed.",
   ],
   closing: [
     "AFTER-ACTION REPORT :: COMPILED",
-    "33 KILLS / 52 DEATHS / 1 GG NOT CALLED",
-    "EVIDENCE FILED // 2 SUBJECTS GUILTY ON ALL COUNTS",
+    "71 KILLS / 60 DEATHS / 31 COMBINED SUBJECT DEATHS",
+    "VICTORY CONFIRMED // CLEAN GAME NOT FOUND",
   ],
 };
 
@@ -88,29 +88,24 @@ function MatchTimeline() {
 
   // Filter events up to current t
   const allEvents = [
-    { t: 71, type: 'firstblood', label: 'FIRST BLOOD AGAINST' },
-    { t: 634, type: 'tower', label: 'T1 BOT LOST' },
-    { t: 888, type: 'tower', label: 'T1 MID LOST' },
-    { t: 908, type: 'tower', label: 'T2 MID LOST' },
+    ...(m.events||[]).map(e => ({ t: e.t, type: e.type === 'firstblood' ? 'firstblood' : 'tower', label: e.text, bad: e.by === 'enemy' })),
     ...(m.fights||[]).map(f => ({ t: f.start, type: 'fight', label: `FIGHT ${f.radDeaths}-${f.direDeaths}`, bad: f.radDeaths > f.direDeaths })),
-    { t: 1567, type: 'event', label: 'SKOGIX MAX HIT 346' },
-    { t: 1729, type: 'event', label: 'ENEMY HITS UNDYING FOR 384' },
-    { t: 1762, type: 'crit', label: 'GG :: RADIANT THRONE FALLS' },
-  ];
+    { t: m.skogix.max_hit.time, type: 'event', label: `SKOGIX MAX HIT ${m.skogix.max_hit.value}` },
+    { t: m.duration, type: 'crit', label: m.radiant_win ? 'GG :: RADIANT VICTORY' : 'GG :: RADIANT THRONE FALLS' },
+  ].sort((a, b) => a.t - b.t);
   const visible = allEvents.filter(e => e.t <= t);
 
   // Live agent commentary based on time
   const liveLine = aMem(() => {
-    if (t < 75)  return ">> match begins :: 4 of 10 chatwheel-spammed before first creep";
-    if (t < 200) return ">> first blood at 0:71 :: ZCOPE dies to Razor :: lane lost";
-    if (t < 400) return ">> Skogix gold/xp curve flat :: undying farming has been described as 'creative'";
-    if (t < 700) return ">> T1 bot taken :: enemy Nature's Prophet at 200 GPM advantage";
-    if (t < 1000) return ">> mid towers falling in 20s window :: NO RADIANT DEFENSE LOGGED";
-    if (t < 1300) return ">> ZCOPE has died 8 times :: Furion-on-Lion engagement counter: 4";
-    if (t < 1500) return ">> Skogix at 7-11-X :: positive streak active :: surprising :: do not trust";
-    if (t < 1700) return ">> 21:57 fight :: Radiant 4 dead :: confidence wavering";
-    if (t < 1762) return ">> mass dispatch detected :: throne exposed :: end imminent";
-    return ">> match ended :: GG NOT CALLED :: shame compiled";
+    if (t < 100)  return ">> match begins :: first blood delayed until 1:35 :: suspicious restraint";
+    if (t < 600)  return ">> early trades unstable :: nobody has agreed to stop feeding";
+    if (t < 1200) return ">> 17:15 incident :: ten deaths logged :: insurance adjuster disconnected";
+    if (t < 1900) return ">> Dire controls the map :: Radiant refuses to understand the hint";
+    if (t < 2300) return ">> gold graph crosses zero :: comeback paperwork submitted";
+    if (t < 2700) return ">> Radiant takes two lanes of barracks :: competence briefly detected";
+    if (t < 3200) return ">> Skogix and ZCOPE death total approaching thirty :: victory still possible somehow";
+    if (t < m.duration) return ">> final fight :: Dire bodies accumulating :: throne exposed";
+    return ">> match ended :: RADIANT VICTORY :: shame compiled anyway";
   }, [t]);
 
   return (
@@ -140,7 +135,7 @@ function MatchTimeline() {
           {/* zero line */}
           <line x1={PAD.l} y1={PAD.t + innerH/2} x2={W-PAD.r} y2={PAD.t + innerH/2} stroke="rgba(255,255,255,0.2)" strokeDasharray="3 3"/>
           {/* x labels (minutes) */}
-          {[0, 5, 10, 15, 20, 25, 29].map(min => (
+          {Array.from({length: Math.floor(m.duration / 600) + 2}, (_, i) => Math.min(i * 10, Math.floor(m.duration / 60))).map(min => (
             <g key={min}>
               <line x1={x(min*60)} y1={H-PAD.b} x2={x(min*60)} y2={H-PAD.b+4} stroke="var(--fg-2)" />
               <text x={x(min*60)} y={H - PAD.b + 16} fontSize="9" fontFamily="var(--font-mono)" fill="var(--fg-2)" textAnchor="middle">{min}'</text>
