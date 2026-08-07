@@ -22,7 +22,7 @@ If you find yourself wanting to add a build pipeline, stop and re-read this para
 - `tools/opendota-to-match.md` — agent-facing instructions for turning an OpenDota match JSON into a new `match.json` + autopsy roast lines.
 - `DEPLOY.md`, `START_HERE.md` — human-facing setup docs. Read `START_HERE.md` first if you're orienting.
 
-There are two wrangler config files: `worker/wrangler.toml` (the API Worker) and top-level `wrangler.jsonc` (the site). They are separate deploy targets — always deploy the API Worker with an explicit `-c worker/wrangler.toml`, because bare `wrangler deploy` resolves the root `wrangler.jsonc` (the site, no KV binding) instead.
+There are two wrangler config files: `worker/wrangler.toml` (the API Worker) and top-level `wrangler.jsonc` (the site). They are separate deploy targets. **Never run bare `wrangler deploy`/`wrangler dev` by hand** — it silently resolves whichever config is nearest your cwd, which is the classic way to deploy the wrong thing. Use the `npm run dev:*`/`deploy:*` scripts (see below); they always pass the right `-c` flag regardless of cwd, because `npm run` always executes relative to the repo-root `package.json`.
 
 ## Architecture
 
@@ -90,12 +90,14 @@ There is nothing to install, build, or test. Workflows:
 # Just look at the site (no internet, no toolchain)
 xdg-open public/index.html      # or open public/index.html on macOS
 
-# Local dev with the Worker (requires `npm i -g wrangler` + `wrangler login`)
-cd worker && wrangler dev        # runs the API locally
+# Local dev (requires `npm i -g wrangler` + `wrangler login`) — run from repo root
+npm run dev:site     # site, root wrangler.jsonc
+npm run dev:api       # API worker, worker/wrangler.toml
 
-# Deploy (run both from the repo root)
-wrangler deploy -c worker/wrangler.toml   # API Worker (must pass -c explicitly)
-wrangler deploy                           # site — uses root wrangler.jsonc (Worker with Static Assets)
+# Deploy — run from repo root (or just use ./update.sh, which does both + reseeds data)
+npm run deploy:site   # site
+npm run deploy:api    # API worker
+npm run deploy        # both
 
 # Seed / write KV from the canonical JSON
 TOKEN="$ADMIN_PASSWORD"

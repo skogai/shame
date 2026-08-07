@@ -1,3 +1,7 @@
+// THE SITE (static frontend, "shame"). Deploy with `npm run deploy:site`.
+// The API worker ("shame-api") is a SEPARATE config: worker/wrangler.toml —
+// deploy it with `npm run deploy:api`. Never run bare `wrangler deploy`
+// by hand; it silently picks whichever config is nearest your cwd.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "shame",

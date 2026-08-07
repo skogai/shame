@@ -7,10 +7,10 @@ echo "==> Pulling latest..."
 git pull --rebase origin master
 
 echo "==> Deploying site (Worker with Static Assets)..."
-wrangler deploy   # uses root wrangler.jsonc → serves public/ via Workers
+npm run deploy:site
 
 echo "==> Deploying API Worker..."
-wrangler deploy -c worker/wrangler.toml
+npm run deploy:api
 
 echo ""
 echo "==> Seeding KV from local JSON..."

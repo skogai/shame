@@ -1,3 +1,8 @@
+# THE API WORKER ("shame-api"). Deploy with `npm run deploy:api` (from repo
+# root — it passes `-c worker/wrangler.toml` for you). The SITE has its own
+# separate config at ../wrangler.jsonc, deployed with `npm run deploy:site`.
+# Never run bare `wrangler deploy`; it silently picks whichever config is
+# nearest your cwd, not necessarily this one.
 name = "shame-api"
 main = "src/index.js"
 compatibility_date = "2024-12-01"
