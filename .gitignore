@@ -10,3 +10,4 @@ dist/
 /.repowise
 /.claude/worktrees
 /.worktrees
+/node_modules
