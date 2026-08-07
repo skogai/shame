@@ -13,11 +13,11 @@ kv_namespaces = [
 # D1 (SQLite) — stores match HISTORY (one row per match). Squad/disses/shame
 # stay in KV; only `match` is backed by D1. Provisioned via ./setup-d1.sh
 # (re-runnable: creates the DB, runs migrations, fills in database_id).
-migrations_dir = "./migrations"
 [[d1_databases]]
 binding = "SHAME_DB"
 database_name = "shame-db"
 database_id = "1fe2160f-ea0b-4ea0-a48c-32c5a54fcab1"
+migrations_dir = "./migrations"
 
 # ADMIN_PASSWORD is a secret — set with:
 #   wrangler secret put ADMIN_PASSWORD

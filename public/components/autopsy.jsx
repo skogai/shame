@@ -4,53 +4,50 @@ const { useState: aUse, useEffect: aEff, useRef: aRef, useMemo: aMem } = React;
 // Diss lines for THIS match
 const MATCH_DISSES = {
   cold: [
-    "MATCH 8922836760 :: 55:10 RUNTIME :: VERDICT — VICTORY, SOMEHOW",
-    "71 KILLS FOR :: 60 AGAINST :: 131 BODIES ON THE FLOOR",
-    "RADIANT TEAM CONTAINED 2 SUBJECTS OF INTEREST",
+    "MATCH 8925992742 :: 51:55 RUNTIME :: VERDICT — DEFEAT, DESPITE THE STAT SHEET",
+    "64 KILLS FOR :: 43 AGAINST :: AND STILL SOMEHOW THE LOSING TEAM",
+    "DIRE TEAM CONTAINED 2 SUBJECTS OF INTEREST",
   ],
   skogix: {
-    head: "EXHIBIT A :: SKOGIX :: NECROPHOS :: 19/16/30",
+    head: "EXHIBIT A :: SKOGIX :: NATURE'S PROPHET :: 12/15/28",
     bullets: [
-      "19 kills, 30 assists, 647 GPM. A genuinely productive evening spoiled only by dying SIXTEEN TIMES.",
-      "Nature's Prophet killed you seven times. At that point Sprout wasn't a spell, it was your recurring appointment.",
-      "Ancient Apparition added another five deaths. Necrophos discovering that anti-heal is, in fact, anti-him.",
-      "Your Reaper's Scythe landed for 1,180. Somewhere inside the feeding was an actual carry performance.",
-      "6,407 healing and 1,230 tower damage. Useful numbers. We checked twice because we didn't believe you.",
-      "Two buybacks. Sixteen deaths apparently weren't enough without the premium subscription.",
-      "69.0% teamfight participation. You attended the meetings; you simply kept leaving in a body bag.",
+      "12 kills, 28 assists, 15 deaths on a hero whose entire kit is teleporting away from danger. You found a way anyway.",
+      "Anti-Mage killed you five separate times. Five. He didn't even need to farm you, you just kept showing up.",
+      "Alchemist added three more deaths and Grimstroke three on top of that. Eleven of your fifteen came from the same three men.",
+      "15 observers and 24 sentries placed. More vision than a Nature's Prophet has ever needed, and it still didn't stop Anti-Mage finding you five times.",
+      "One buyback, spent after 51% of the team's combined hero damage was already on the board. At least the farm was real.",
+      "518 GPM and 1,847 healing off Nature's Prophet. Somewhere inside the fifteen deaths there was a support build hiding.",
     ],
-    headline: "19 KILLS. 16 DEATHS. NECROPHOS PRACTICED BOTH SIDES OF MEDICINE.",
+    headline: "12 KILLS, 15 DEATHS, AND A TREE THAT COULDN'T OUTRUN ANTI-MAGE FIVE TIMES.",
   },
   zcope: {
-    head: "EXHIBIT B :: ZCOPE :: SNAPFIRE :: 14/15/24",
+    head: "EXHIBIT B :: ZCOPE :: EARTHSHAKER :: 17/8/13",
     bullets: [
-      "14/15/24. The KDA has three columns and every one of them is yelling.",
-      "Ancient Apparition killed you eight times. Eight frozen invoices, all paid in full.",
-      "Nature's Prophet collected three more. Trees remain the squad's most advanced counter-strategy.",
-      "565 GPM and 332 last hits on Snapfire. Support designation formally revoked.",
-      "Six observers and eleven sentries placed. You could see every one of those fifteen deaths approaching.",
-      "55.7 seconds of stuns and 53.5% fight participation. Half the fights, all the paperwork.",
-      "No buybacks. For once, fiscal restraint prevented a seventeenth crime scene.",
+      "17/8/13 on Earthshaker. The best KDA on the team and it still wasn't enough to drag the other four across the line.",
+      "A nine-kill streak at one point. Nine. Then it ended, and eventually so did the game.",
+      "162.5 seconds of stun time — over two and a half minutes of the enemy standing still, watching Skogix still find a way to die anyway.",
+      "Anti-Mage killed you twice and Enigma twice more. Even the best performance on Dire wasn't immune to the same two names.",
+      "572 GPM, 373 last hits, 34,962 hero damage. Every stat sheet metric maxed out — and still filed under 'loss'.",
     ],
-    headline: "GRANNY HAD A SHOTGUN, 332 CREEPS, AND NO SURVIVAL INSTINCT.",
+    headline: "BEST KDA IN THE GAME. STILL ENDS UP READING THIS PARAGRAPH.",
   },
   villain: {
-    head: "ENEMY MENACE :: ANCIENT APPARITION :: 20/8/21",
+    head: "ENEMY MENACE :: ANTI-MAGE :: 15/8/13",
     bullets: [
-      "47,211 hero damage from a support-shaped refrigerator. Eight of ZCOPE's deaths came with freezer burn.",
-      "20 kills, 21 assists, and a six-kill streak. Ancient Apparition was the hottest player on Dire. Annoying, but true.",
-      "Still lost after producing 41 kills and assists. Welcome to the autopsy table, colleague.",
+      "675 GPM and a seven-kill streak, largely funded by Skogix's wallet — five of his fifteen deaths, personally delivered.",
+      "31,768 hero damage from a farming carry who barely needed to fight. Efficient is an understatement.",
+      "15 kills, 8 deaths, and his own team still finished BEHIND on the scoreboard, 43 to 64. Anti-Mage carried the part that actually mattered.",
     ],
   },
   fights: [
-    "17:15 — ten deaths registered, six Radiant and four Dire. Less a teamfight, more a municipal incident.",
-    "37:05 — clean 3-0 for Radiant. The comeback stopped being a rumor.",
-    "53:51 — final 5-for-3 brawl. Dire's base fell; dignity remained unconfirmed.",
+    "28:30 — Dire walked into a bad one: one Radiant death against five of their own. The kind of trade that ends games.",
+    "40:04 — the biggest brawl of the match, 8 dead, split even 4-4. Both sides paid full price and nobody blinked.",
+    "51:55 — final horn. 64 kills to 43, and Dire still lost. The stat sheet and the scoreboard disagreed all night.",
   ],
   closing: [
     "AFTER-ACTION REPORT :: COMPILED",
-    "71 KILLS / 60 DEATHS / 31 COMBINED SUBJECT DEATHS",
-    "VICTORY CONFIRMED // CLEAN GAME NOT FOUND",
+    "64 KILLS / 43 DEATHS / OUTKILLED THE WINNING TEAM BY 21 AND STILL LOST",
+    "DEFEAT CONFIRMED // STATISTICAL SUPERIORITY NOT FOUND USEFUL",
   ],
 };
 
@@ -357,7 +354,7 @@ function MatchAutopsyPage() {
       }}>
         <div style={{position:'absolute', inset:0, background:'repeating-linear-gradient(0deg, rgba(255,45,74,0.04) 0 1px, transparent 1px 3px)', pointerEvents:'none'}}></div>
         <div style={{fontFamily:'var(--font-mono)', fontSize:11, letterSpacing:'0.4em', color:'var(--fg-2)', marginBottom:8}}>
-          // POST-GAME AUTOPSY :: MATCH ID 8785053226
+          // POST-GAME AUTOPSY :: MATCH ID {m.match_id}
         </div>
         <div style={{fontFamily:'var(--font-display)', fontWeight:900, fontSize:'clamp(60px, 9vw, 140px)', color:'rgba(255,45,74,0.7)', textShadow:'0 0 32px rgba(255,45,74,0.6)', letterSpacing:'0.05em', lineHeight:0.95}}>
           DEFEAT
