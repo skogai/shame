@@ -1,10 +1,10 @@
 # AGENTS.md
 
-This file provides guidance to Codex (Codex.ai/code) when working with code in this repository.
+Guidance for coding agents. `CLAUDE.md` only points here.
 
 ## What this is
 
-`shame.skogai.se` — a static React site that roasts a DOTA2 squad, plus a tiny Cloudflare Worker that lets the trash talk be edited live. There is **no build step, no bundler, no test suite, no linter.** mise runs everything (`mise tasks`); `package.json` only exists so Cloudflare's GitHub build can install wrangler. JSX is transformed in the browser by `@babel/standalone`; React is loaded from `unpkg`.
+`shame.skogai.se` — a static React site that roasts a DOTA2 squad, plus a tiny Cloudflare Worker that lets the trash talk be edited live. There is **no build step, no bundler, no test suite, no linter.** mise installs the tools and runs everything (`mise tasks`). JSX is transformed in the browser by `@babel/standalone`; React is loaded from `unpkg`.
 
 If you find yourself wanting to add a build pipeline, stop and re-read this paragraph — the deliberate constraint is that `public/index.html` works when opened directly off disk.
 
@@ -18,9 +18,9 @@ If you find yourself wanting to add a build pipeline, stop and re-read this para
   - `app.jsx`, `components/*.jsx` — UI. Loaded by `index.html` as `type="text/babel"` after `data-loaded` fires.
   - `tweaks-panel.jsx` — visual-editor side panel (separate from the admin panel below).
 - `worker/` — Cloudflare Worker `shame.api`. Source: `worker/src/index.js`. Wrangler config: `worker/wrangler.toml`.
-- `wrangler.jsonc` — site config (`name = "shame"`, `assets.directory = "public"`). Deploys the static site as a **Worker with Static Assets** via `wrangler deploy`. The Cloudflare GitHub integration also runs this on every push.
+- `wrangler.jsonc` — site config (`name = "shame"`, `assets.directory = "public"`). Deploys the static site as a **Worker with Static Assets**.
 - `tools/opendota-to-match.md` — agent-facing instructions for turning an OpenDota match JSON into a new `match.json` + autopsy roast lines.
-- `DEPLOY.md`, `START_HERE.md` — human-facing setup docs. Read `START_HERE.md` first if you're orienting.
+- `README.md` — human-facing setup and daily use.
 
 There are two wrangler config files: `worker/wrangler.toml` (the API Worker) and top-level `wrangler.jsonc` (the site). They are separate deploy targets. **Never run bare `wrangler deploy`/`wrangler dev` by hand** — it silently resolves whichever config is nearest your cwd, which is the classic way to deploy the wrong thing. Use the mise tasks (see below); they always pass the right `-c` flag from any directory. Both configs and `mise.toml` pin the Cloudflare account, because the wrangler login reaches several.
 
@@ -100,7 +100,7 @@ mise run data:pull               # live -> public/data + fallback-data.js
 mise run data:push --apply       # public/data -> live; asks for the admin password
 ```
 
-A deploy never touches the live roasts. Pushing to `master` also deploys the site (not the API) through Cloudflare's GitHub build.
+A deploy never touches the live roasts. Pushing to `master` deploys nothing; `mise run deploy --apply` is the only way out.
 
 After deploy, set `window.__WORKER_URL__` in `public/index.html` to the deployed API worker URL, then redeploy the site — otherwise the admin panel is stuck in offline preview.
 

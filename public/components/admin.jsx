@@ -220,7 +220,7 @@ function AdminPanel() {
             >
               ⚠ NO WORKER CONFIGURED — any password unlocks local preview only.
               <br />
-              See deploy/DEPLOY.md to set up persistence.
+              See README.md to set up persistence.
             </div>
           )}
         </div>

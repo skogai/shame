@@ -1,6 +1,0 @@
-{
-  "//": "Only here so Cloudflare's GitHub build can install wrangler. Commands live in mise: run `mise tasks`.",
-  "dependencies": {
-    "wrangler": "^4.95.0"
-  }
-}

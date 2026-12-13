@@ -1,4 +1,7 @@
-# DEPLOY :: shame.skogai.se
+# shame.skogai.se
+
+Roasts a DOTA2 squad. To just look at it, open `public/index.html` in a browser;
+it works offline with bundled data.
 
 The site and the API are two Cloudflare Workers. Everything runs through mise:
 
@@ -69,7 +72,7 @@ mise run deploy            # dry run: shows what would happen
 mise run deploy --apply    # check, migrate, deploy API and site
 ```
 
-Pushing to `master` also deploys the site (not the API).
+Pushing to `master` deploys nothing; only this command does.
 
 ### Keep the repo and the live roasts in step
 
@@ -119,7 +122,7 @@ don't persist). Useful for trying out a new burn before committing.
 │   └── wrangler.toml
 ├── tools/
 │   └── opendota-to-match.md   how to import a new match
-└── DEPLOY.md                  this file
+└── README.md                  this file
 ```
 
 ---
