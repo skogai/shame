@@ -1,0 +1,12 @@
+min_version = "2026.10.4"
+
+[tools]
+node = "24"
+jq = "1.8.2"
+wrangler = { version = "4.161.0", allow_builds = ["esbuild", "sharp", "workerd"] }
+
+[env]
+# The wrangler login reaches several accounts; shame lives in this one.
+# The same id is in both wrangler configs, so a bare `wrangler` is pinned too.
+CLOUDFLARE_ACCOUNT_ID = "ae931e241550e8326149eeda10ada60d"
+WRANGLER_HIDE_BANNER = "true"

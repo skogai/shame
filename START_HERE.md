@@ -14,12 +14,9 @@ Open `public/index.html` in any browser. Done. The page loads with bundled fallb
 
 Press **`~`** anywhere on the page → admin panel opens (offline preview mode, changes don't save yet).
 
-### 2. Put it online (15 minutes, free)
+### 2. Put it online
 
-Read `DEPLOY.md`. It walks you through:
-- Cloudflare Pages (the static site) → 5 min, drag-drop
-- Cloudflare Worker + KV (the editable backend) → 10 min, copy-paste commands
-- Custom domain `shame.skogai.se` → 1 min
+`mise run deploy --apply`. First time on a machine: read `DEPLOY.md`.
 
 ### 3. Add a new match autopsy
 
@@ -52,4 +49,4 @@ Two ways:
 
 **A) Live, on the site (after deploy):** press `~`, type password, edit, SAVE.
 
-**B) In the JSON files directly:** open `public/data/disses.json`, edit, redeploy. The structure is obvious — `byPlayer.skogix` is a list of strings, add another string, done.
+**B) In the JSON files directly:** open `public/data/disses.json`, edit, then `mise run data:push --apply`. The structure is obvious — `byPlayer.skogix` is a list of strings, add another string, done.

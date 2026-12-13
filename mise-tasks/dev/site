@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Run the site locally on :8787"
+#MISE raw=true
+cd "$MISE_CONFIG_ROOT"
+source lib/shame.sh
+
+exec wrangler dev -c "$SITE_CONFIG" --port 8787

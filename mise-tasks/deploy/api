@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Deploy the API Worker (dry run unless --apply)"
+#USAGE flag "--apply" help="Deploy live"
+cd "$MISE_CONFIG_ROOT"
+source lib/shame.sh
+
+args=(deploy -c "$API_CONFIG")
+[ "${usage_apply:-false}" = "true" ] || args+=(--dry-run)
+wrangler "${args[@]}"
+dry_run_note "${usage_apply:-false}"

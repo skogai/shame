@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#MISE description="Save the live roasts (edited with ~ on the site) into public/data and the fallback"
+cd "$MISE_CONFIG_ROOT"
+source lib/shame.sh
+
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+for k in "${KEYS[@]}"; do live "$k" > "$tmp/$k.json"; done # all or nothing
+for k in "${KEYS[@]}"; do
+  cmp -s <(jq -S . "$tmp/$k.json") <(jq -S . "public/data/$k.json") || cp "$tmp/$k.json" "public/data/$k.json"
+done
+mise run data:fallback
+git status --short public

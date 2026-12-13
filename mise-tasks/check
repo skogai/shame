@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="Check the JSON, the offline fallback and the Worker code"
+cd "$MISE_CONFIG_ROOT"
+source lib/shame.sh
+
+for k in "${KEYS[@]}"; do jq empty "public/data/$k.json"; done
+diff <(fallback) public/fallback-data.js >/dev/null || { echo "public/fallback-data.js is stale; run: mise run data:fallback" >&2; exit 1; }
+node --check --input-type=module < worker/src/index.js
+echo "check ok"

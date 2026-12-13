@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#MISE description="Show whether the site and API are up, and their latest deploys"
+#MISE quiet=true
+cd "$MISE_CONFIG_ROOT"
+source lib/shame.sh
+
+for u in "$SITE_URL/" "$API_URL/matches"; do
+  printf '%s  %s\n' "$(curl -s -o /dev/null -m 15 -w '%{http_code}' "$u" || true)" "$u"
+done
+for c in "$SITE_CONFIG" "$API_CONFIG"; do
+  wrangler deployments list -c "$c" --json | jq -r --arg c "$c" 'max_by(.created_on) | "last deploy  \(.created_on)  \($c)"'
+done

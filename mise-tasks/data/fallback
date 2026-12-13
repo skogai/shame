@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Rebuild public/fallback-data.js from public/data/*.json"
+cd "$MISE_CONFIG_ROOT"
+source lib/shame.sh
+
+out=$(fallback)
+printf '%s\n' "$out" > public/fallback-data.js

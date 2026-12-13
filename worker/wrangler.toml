@@ -1,9 +1,9 @@
-# THE API WORKER ("shame-api"). Deploy with `npm run deploy:api` (from repo
-# root — it passes `-c worker/wrangler.toml` for you). The SITE has its own
-# separate config at ../wrangler.jsonc, deployed with `npm run deploy:site`.
-# Never run bare `wrangler deploy`; it silently picks whichever config is
-# nearest your cwd, not necessarily this one.
+# THE API WORKER ("shame-api"). Deploy with `mise run deploy:api --apply`.
+# The SITE has its own separate config at ../wrangler.jsonc, deployed with
+# `mise run deploy:site --apply`. Never run bare `wrangler deploy`; it silently
+# picks whichever config is nearest your cwd, not necessarily this one.
 name = "shame-api"
+account_id = "ae931e241550e8326149eeda10ada60d"
 main = "src/index.js"
 compatibility_date = "2024-12-01"
 routes = [{ pattern = "shame.api.skogai.se/*", zone_name = "skogai.se" }]
@@ -16,8 +16,8 @@ kv_namespaces = [
 ]
 
 # D1 (SQLite) — stores match HISTORY (one row per match). Squad/disses/shame
-# stay in KV; only `match` is backed by D1. Provisioned via ./setup-d1.sh
-# (re-runnable: creates the DB, runs migrations, fills in database_id).
+# stay in KV; only `match` is backed by D1. Migrations are
+# applied with `mise run db:migrate --apply`.
 [[d1_databases]]
 binding = "SHAME_DB"
 database_name = "shame-db"
@@ -25,4 +25,4 @@ database_id = "1fe2160f-ea0b-4ea0-a48c-32c5a54fcab1"
 migrations_dir = "./migrations"
 
 # ADMIN_PASSWORD is a secret — set with:
-#   wrangler secret put ADMIN_PASSWORD
+#   mise x -- wrangler secret put ADMIN_PASSWORD -c worker/wrangler.toml

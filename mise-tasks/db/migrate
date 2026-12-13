@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Apply pending migrations to the live database (only lists them unless --apply)"
+#USAGE flag "--apply" help="Apply them"
+cd "$MISE_CONFIG_ROOT"
+source lib/shame.sh
+
+op=list
+[ "${usage_apply:-false}" != "true" ] || op=apply
+wrangler d1 migrations "$op" shame-db --remote -c "$API_CONFIG"
+dry_run_note "${usage_apply:-false}"

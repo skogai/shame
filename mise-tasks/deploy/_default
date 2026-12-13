@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#MISE description="Check, migrate the database, deploy API and site (dry run unless --apply)"
+#USAGE flag "--apply" help="Deploy live"
+set -euo pipefail
+cd "$MISE_CONFIG_ROOT"
+# Never touches the live roasts; that is data:push.
+args=()
+[ "${usage_apply:-false}" != "true" ] || args+=(--apply)
+mise run check
+mise run db:migrate "${args[@]}"
+mise run deploy:api "${args[@]}"
+mise run deploy:site "${args[@]}"

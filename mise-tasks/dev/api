@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Run the API Worker locally on :8788 (local KV and D1, not live data)"
+#MISE raw=true
+cd "$MISE_CONFIG_ROOT"
+source lib/shame.sh
+
+wrangler d1 migrations apply shame-db --local -c "$API_CONFIG"
+exec wrangler dev -c "$API_CONFIG" --port 8788

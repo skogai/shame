@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+#MISE description="Overwrite the live roasts with public/data/*.json (shows the diff unless --apply)"
+#MISE raw=true
+#USAGE flag "--apply" help="Overwrite live data; uses ADMIN_PASSWORD or asks for it"
+cd "$MISE_CONFIG_ROOT"
+source lib/shame.sh
+
+changed=()
+for k in "${KEYS[@]}"; do
+  rc=0; drift "$k" || rc=$?
+  [ "$rc" -lt 2 ] || { echo "could not read live $k" >&2; exit 2; }
+  [ "$rc" -eq 0 ] || changed+=("$k")
+done
+[ "${#changed[@]}" -gt 0 ] || { echo "live and repo are the same; nothing to push"; exit 0; }
+[ "${usage_apply:-false}" = "true" ] || { dry_run_note false; exit 0; }
+if [ -z "${ADMIN_PASSWORD:-}" ]; then
+  read -rsp "Admin password: " ADMIN_PASSWORD; echo
+fi
+for k in "${changed[@]}"; do
+  # Header from a pipe, so the password never shows up in the process list.
+  curl -fsS -X PUT "$API_URL/data/$k" \
+    -H @<(printf 'authorization: Bearer %s\n' "$ADMIN_PASSWORD") \
+    -H 'content-type: application/json' --data-binary "@public/data/$k.json"
+  echo
+done

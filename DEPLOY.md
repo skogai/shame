@@ -1,11 +1,17 @@
 # DEPLOY :: shame.skogai.se
 
-End-to-end setup for Cloudflare Pages (the site) + Cloudflare Workers + KV
-(the live-editable trash talk store).
+The site and the API are two Cloudflare Workers. Everything runs through mise:
+
+```bash
+mise trust && mise install      # once: gets wrangler, node and jq
+mise x -- wrangler login        # once: opens the browser
+mise run status                 # is it up?
+mise run deploy --apply         # put it online
+```
 
 ## What you get
 
-- **`shame.skogai.se`** — the static site (Cloudflare Pages, free, fast)
+- **`shame.skogai.se`** — the static site (Cloudflare Worker `shame`, static assets)
 - **`shame.api.skogai.se`** — tiny API Worker for reading/writing JSON
   (worker name `shame-api`; also reachable at `shame-api.<sub>.workers.dev`)
 - **In-page admin panel** — press **`~`** anywhere on the site, enter your
@@ -13,89 +19,21 @@ End-to-end setup for Cloudflare Pages (the site) + Cloudflare Workers + KV
 
 ---
 
-## ONE-TIME SETUP
+## STARTING FROM NOTHING
 
-### Prerequisites
-
-```bash
-npm i -g wrangler
-wrangler login   # opens browser, links to your Cloudflare account
-```
-
-### 1. Deploy the Worker (the editable backend)
-
-All commands below are run from the **repo root**.
+Only needed on a new Cloudflare account. Change the account id in `mise.toml`,
+`wrangler.jsonc` and `worker/wrangler.toml` first.
 
 ```bash
-# Create a KV namespace and copy the returned id into worker/wrangler.toml
-wrangler kv namespace create SHAME_KV
-# → paste the id into the `id = "..."` line in worker/wrangler.toml
-
-# Set the admin password (this is THE password for the ~ panel)
-wrangler secret put ADMIN_PASSWORD -c worker/wrangler.toml
-# → paste a strong password when prompted. Save it somewhere safe.
-
-# Deploy the Worker. The -c is REQUIRED: bare `wrangler deploy` resolves the
-# root wrangler.jsonc (the Pages site) instead of the Worker.
-wrangler deploy -c worker/wrangler.toml
-# → served at https://shame.api.skogai.se (route in worker/wrangler.toml)
+mise x -- wrangler kv namespace create SHAME_KV   # id goes in worker/wrangler.toml
+mise x -- wrangler d1 create shame-db             # database_id goes in worker/wrangler.toml
+mise run deploy --apply
+mise x -- wrangler secret put ADMIN_PASSWORD -c worker/wrangler.toml
 ```
 
-### 2. Seed KV with the starting data
-
-```bash
-TOKEN="$ADMIN_PASSWORD"            # the password you set above — do NOT hard-code it
-WORKER="https://shame.api.skogai.se"
-
-for k in squad disses shame match; do
-  curl -X PUT "$WORKER/data/$k" \
-    -H "authorization: Bearer $TOKEN" \
-    -H "content-type: application/json" \
-    --data @public/data/$k.json
-done
-```
-
-### 3. Wire the frontend to the worker
-
-Edit `public/index.html`:
-
-```html
-<script>
-  window.__WORKER_URL__ = "https://shame.api.skogai.se";
-</script>
-```
-
-Edit `public/data-loader.js` to read from the worker instead of static
-files (replace the top of the file):
-
-```js
-const BASE = (window.__WORKER_URL__ || "") + "/data/";
-// ...rest unchanged. The fetch call already appends `<name>.json` — drop the
-// `.json` suffix in the loader since the worker routes are /data/<name>.
-```
-
-(or keep static fallback — see "Static-only mode" below.)
-
-### 4. Deploy the frontend to Cloudflare Pages
-
-Easiest path — **drag-drop**:
-
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → Upload assets
-2. Project name: `shame`
-3. Drag the entire `deploy/public/` folder onto the upload zone
-4. Deploy → site is live at `shame.pages.dev`
-
-Or via CLI (from the repo root):
-
-```bash
-wrangler pages deploy public --project-name=shame
-```
-
-### 5. Custom domain `shame.skogai.se`
-
-In the Pages project → Custom domains → Set up a custom domain → enter
-`shame.skogai.se`. If the apex `skogai.se` is already on Cloudflare, the CNAME
-is added automatically. SSL takes ~1 minute.
+Add `shame.skogai.se` as a custom domain on the `shame` Worker in the dashboard.
+An empty store cannot be compared, so seed the roasts once from the `~` panel;
+after that `data:push` works.
 
 ---
 
@@ -124,31 +62,35 @@ See `tools/opendota-to-match.md`. Two ways:
     --data @new-match.json
   ```
 
-### Re-deploy site after changing code (+ reseed KV)
-
-Run the updater script — it pulls, deploys Pages, deploys the Worker, and reseeds KV in one go:
+### Deploy after changing code
 
 ```bash
-./update.sh
+mise run deploy            # dry run: shows what would happen
+mise run deploy --apply    # check, migrate, deploy API and site
 ```
 
-Or manually:
+Pushing to `master` also deploys the site (not the API).
+
+### Keep the repo and the live roasts in step
+
+A deploy never touches the live roasts.
 
 ```bash
-unset CLOUDFLARE_API_TOKEN   # see auth note in Troubleshooting
-wrangler pages deploy public --project-name=shame
+mise run data:diff            # what differs
+mise run data:pull            # save edits made with ~ into the repo
+mise run data:push --apply    # overwrite live with the repo; asks for the password
 ```
 
 ---
 
 ## STATIC-ONLY MODE (no worker)
 
-If you want pure Pages with no editable backend:
+If you want a static site with no editable backend:
 
 1. Skip step 1 (worker).
 2. Leave `__WORKER_URL__` as `''` in `index.html`.
-3. The data loader serves `data/<name>.json` from the Pages site.
-4. To update content: edit the JSON file, redeploy.
+3. The data loader uses the bundled `fallback-data.js`.
+4. To update content: edit the JSON file, `mise run data:fallback`, redeploy.
 
 The admin panel still opens with `~` but operates in OFFLINE PREVIEW (changes
 don't persist). Useful for trying out a new burn before committing.
@@ -159,8 +101,9 @@ don't persist). Useful for trying out a new burn before committing.
 
 ```
 .                              repo root
-├── wrangler.jsonc             Cloudflare Pages config for the site
-├── public/                    static site → Cloudflare Pages
+├── mise.toml, mise-tasks/     tools and commands (`mise tasks`)
+├── wrangler.jsonc             config for the site
+├── public/                    static site → Worker `shame`
 │   ├── index.html
 │   ├── data-loader.js
 │   ├── data/                  starting JSON (also the static fallback)
@@ -183,18 +126,18 @@ don't persist). Useful for trying out a new burn before committing.
 
 ## TROUBLESHOOTING
 
-- **`wrangler pages deploy` fails with "Authentication error" or "Invalid access token"** —
-  a `CLOUDFLARE_API_TOKEN` env var is set but the token lacks Pages write
-  permissions (it may be scoped to Workers only). Run `unset CLOUDFLARE_API_TOKEN`
-  first; wrangler will fall back to the OAuth token from `wrangler login`.
-  `update.sh` does this automatically.
+- **"This Worker does not exist on your account"** — the wrong Cloudflare
+  account. The right one is pinned in `mise.toml` and both wrangler configs.
+- **Authentication error** — a `CLOUDFLARE_API_TOKEN` in your shell wins over
+  the wrangler login. `unset CLOUDFLARE_API_TOKEN`.
 
 - **`~` doesn't open the panel** — focus is on an input/textarea; click empty
   space first.
 - **"OFFLINE PREVIEW" shown when authed** — `__WORKER_URL__` not set in
   index.html. Fix and redeploy.
 - **401 on save** — wrong password, or `ADMIN_PASSWORD` secret not set on the
-  worker. Re-run `wrangler secret put ADMIN_PASSWORD`.
+  worker. Run
+  `mise x -- wrangler secret put ADMIN_PASSWORD -c worker/wrangler.toml`.
 - **Changes not showing** — the worker caches reads at the edge for 5 seconds.
   Wait, then hard-refresh.
 - **Worker quota** — Free plan: 100k requests/day, plenty.

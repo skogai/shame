@@ -1708,7 +1708,7 @@ window.__FALLBACK_DATA__ = {
       ]
     },
     "enemy_carry": {
-      "name": "\u0410\u0431\u043e\u0440\u0442",
+      "name": "Аборт",
       "hero": "Anti-Mage",
       "k": 15,
       "d": 8,

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#MISE description="Show how the repo's roasts differ from the live ones"
+#MISE quiet=true
+cd "$MISE_CONFIG_ROOT"
+source lib/shame.sh
+
+same=true
+for k in "${KEYS[@]}"; do
+  rc=0; drift "$k" || rc=$?
+  [ "$rc" -lt 2 ] || { echo "could not read live $k" >&2; exit 2; }
+  [ "$rc" -eq 0 ] || same=false
+done
+[ "$same" = "false" ] || echo "live and repo are the same"

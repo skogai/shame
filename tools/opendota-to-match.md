@@ -91,19 +91,19 @@ a charge.
 
 If running with the Worker:
 
+Save it as `public/data/match.json`, then:
+
 ```bash
-TOKEN=<ADMIN_PASSWORD>
-curl -X PUT https://shame.api.YOURNAME.workers.dev/data/match \
-  -H "authorization: Bearer $TOKEN" \
-  -H "content-type: application/json" \
-  --data @match.json
+mise run data:fallback
+mise run data:push            # shows what changes
+mise run data:push --apply    # asks for the admin password
 ```
 
 Or open the live site, press `~`, log in, paste into the Match Autopsy tab,
 hit SAVE.
 
 If running static (no worker), drop the file into `public/data/match.json` and
-re-deploy the Pages project.
+re-deploy the site.
 
 ## 6. Verify
 

@@ -4,7 +4,7 @@ This file provides guidance to Codex (Codex.ai/code) when working with code in t
 
 ## What this is
 
-`shame.skogai.se` — a static React site that roasts a DOTA2 squad, plus a tiny Cloudflare Worker that lets the trash talk be edited live. There is **no build step, no bundler, no package.json, no test suite, no linter.** JSX is transformed in the browser by `@babel/standalone`; React is loaded from `unpkg`.
+`shame.skogai.se` — a static React site that roasts a DOTA2 squad, plus a tiny Cloudflare Worker that lets the trash talk be edited live. There is **no build step, no bundler, no test suite, no linter.** mise runs everything (`mise tasks`); `package.json` only exists so Cloudflare's GitHub build can install wrangler. JSX is transformed in the browser by `@babel/standalone`; React is loaded from `unpkg`.
 
 If you find yourself wanting to add a build pipeline, stop and re-read this paragraph — the deliberate constraint is that `public/index.html` works when opened directly off disk.
 
@@ -22,7 +22,7 @@ If you find yourself wanting to add a build pipeline, stop and re-read this para
 - `tools/opendota-to-match.md` — agent-facing instructions for turning an OpenDota match JSON into a new `match.json` + autopsy roast lines.
 - `DEPLOY.md`, `START_HERE.md` — human-facing setup docs. Read `START_HERE.md` first if you're orienting.
 
-There are two wrangler config files: `worker/wrangler.toml` (the API Worker) and top-level `wrangler.jsonc` (the site). They are separate deploy targets. **Never run bare `wrangler deploy`/`wrangler dev` by hand** — it silently resolves whichever config is nearest your cwd, which is the classic way to deploy the wrong thing. Use the `npm run dev:*`/`deploy:*` scripts (see below); they always pass the right `-c` flag regardless of cwd, because `npm run` always executes relative to the repo-root `package.json`.
+There are two wrangler config files: `worker/wrangler.toml` (the API Worker) and top-level `wrangler.jsonc` (the site). They are separate deploy targets. **Never run bare `wrangler deploy`/`wrangler dev` by hand** — it silently resolves whichever config is nearest your cwd, which is the classic way to deploy the wrong thing. Use the mise tasks (see below); they always pass the right `-c` flag from any directory. Both configs and `mise.toml` pin the Cloudflare account, because the wrangler login reaches several.
 
 ## Architecture
 
@@ -51,7 +51,7 @@ Boot order is controlled by the script list in `index.html` — `shared.jsx` mus
 
 `ALLOWED_KEYS` is hard-coded to `{squad, disses, shame, match}`. To introduce a new data key, you must update **all four** of: `worker/src/index.js`, `data-loader.js`, `fallback-data.js`, and the `applyToWindow`/state list in `components/admin.jsx`.
 
-KV binding: `SHAME_KV` (id `991b275ce576427795c436d1d5cbc061` is committed in `worker/wrangler.toml`). `ADMIN_PASSWORD` is a Worker secret — set with `wrangler secret put ADMIN_PASSWORD`.
+KV binding: `SHAME_KV` (id `991b275ce576427795c436d1d5cbc061` is committed in `worker/wrangler.toml`). `ADMIN_PASSWORD` is a Worker secret — set with `mise x -- wrangler secret put ADMIN_PASSWORD -c worker/wrangler.toml`.
 
 ### Match history (D1)
 
@@ -62,10 +62,8 @@ shape the autopsy UI expects (the latest row's `raw` column), so the offline
 fallback and frontend are unchanged.
 
 - Schema + migrations: `worker/migrations/*.sql` (`matches`, `match_players`).
-- D1 binding `SHAME_DB` in `worker/wrangler.toml` (binding committed with a
-  placeholder `database_id`).
-- Provision everything (create DB, wire id, migrate, deploy, seed) with the
-  one-shot `./setup-d1.sh` from the repo root. Re-runnable.
+- D1 binding `SHAME_DB` in `worker/wrangler.toml`.
+- Apply migrations with `mise run db:migrate --apply`.
 - `PUT /data/match` upserts the match row + a `match_players` row per tracked
   squad player (any top-level key carrying `fight_part`; `enemy_carry` is
   excluded by that rule). KV still mirrors the latest match for `/list`/fallback.
@@ -84,38 +82,32 @@ The `MATCH_DISSES` object at the top of `components/autopsy.jsx` is hand-written
 
 ## Common commands
 
-There is nothing to install, build, or test. Workflows:
+Tasks live in `mise-tasks/`, shared helpers in `lib/shame.sh`. Anything that changes live state is a dry run until you pass `--apply`.
 
 ```bash
-# Just look at the site (no internet, no toolchain)
-xdg-open public/index.html      # or open public/index.html on macOS
+xdg-open public/index.html       # just look at the site, no toolchain
 
-# Local dev (requires `npm i -g wrangler` + `wrangler login`) — run from repo root
-npm run dev:site     # site, root wrangler.jsonc
-npm run dev:api       # API worker, worker/wrangler.toml
+mise run dev:site                # site on :8787
+mise run dev:api                 # API on :8788, local KV and D1
+mise run check                   # JSON valid, fallback in sync, worker parses
+mise run status                  # site and API up? latest deploys
 
-# Deploy — run from repo root (or just use ./update.sh, which does both + reseeds data)
-npm run deploy:site   # site
-npm run deploy:api    # API worker
-npm run deploy        # both
+mise run deploy --apply          # check, migrate, deploy API and site
+mise run deploy:site --apply     # or one at a time (deploy:api)
 
-# Seed / write KV from the canonical JSON
-TOKEN="$ADMIN_PASSWORD"
-WORKER="https://shame.api.skogai.se"   # custom domain (or shame-api.<sub>.workers.dev)
-for k in squad disses shame match; do
-  curl -X PUT "$WORKER/data/$k" \
-    -H "authorization: Bearer $TOKEN" \
-    -H "content-type: application/json" \
-    --data @public/data/$k.json
-done
+mise run data:diff               # repo vs live roasts
+mise run data:pull               # live -> public/data + fallback-data.js
+mise run data:push --apply       # public/data -> live; asks for the admin password
 ```
+
+A deploy never touches the live roasts. Pushing to `master` also deploys the site (not the API) through Cloudflare's GitHub build.
 
 After deploy, set `window.__WORKER_URL__` in `public/index.html` to the deployed API worker URL, then redeploy the site — otherwise the admin panel is stuck in offline preview.
 
 ## Editing gotchas
 
-- **Editing `public/data/*.json`** only affects the static fallback. Live data lives in KV; either re-seed with the curl loop above, or edit through the `~` admin panel.
-- **`fallback-data.js` drift**: when the four JSON files change meaningfully, regenerate the fallback so the offline experience still matches.
+- **Editing `public/data/*.json`** only affects the static fallback. Live data lives in KV; either run `mise run data:push --apply`, or edit through the `~` admin panel.
+- **`fallback-data.js` drift**: when the four JSON files change meaningfully, run `mise run data:fallback`; `mise run check` fails when it is stale.
 - **Allowed-keys symmetry**: see the four-file list under "Worker API" before adding a new dataset.
 - **Component boot order**: appending a new `components/X.jsx`? Add it to the `scripts` array in `index.html`, after `shared.jsx`.
 - **No npm/test scaffolding**: don't `npm init` or add Jest/Vitest/etc. without explicit instruction — the no-toolchain stance is intentional.
